@@ -211,7 +211,7 @@ UserCommandResult {
 }
 ```
 
-_![Конструктор кнопки — вкладка «Скрипт» с заготовкой скрипта C#](https://kb.comindware.ru/assets/button_designer_script_copy1.png)_
+_![Конструктор кнопки — вкладка «Скрипт» с заготовкой скрипта C#](img/button_designer_script.png)_
 
 ### Условие отображения {: .pageBreakBefore }
 
