@@ -2,7 +2,7 @@
 title: 'Выгрузка выбранных записей и столбцов из таблицы с помощью C#'
 kbId: 5008
 url: 'https://kb.comindware.ru/article.php?id=5008'
-updated: '2026-06-20 20:26:31'
+updated: '2026-11-25 13:05:22'
 ---
 
 # Выгрузка выбранных записей и столбцов из таблицы с помощью C#
@@ -79,6 +79,8 @@ updated: '2026-06-20 20:26:31'
    using Aspose.Cells.Tables;
    using System.Collections.Generic;
 
+   using Comindware.Platform.Api.Data;
+
    class Script
    {
        // userCommandContext содержит данные контекста при нажатии кнопки.
@@ -99,7 +101,7 @@ updated: '2026-06-20 20:26:31'
                    // Получаем параметры фильтрации данных в таблице.
                    var filter = userCommandContext.Query.Filter;
                    // Получаем ID шаблона, к которому относится таблица, по ID первой из записей.
-                   var templateId = Api.Base.OntologyService.GetAxioms(selectedTableRows.First())["cmw.container"].First().ToString();
+                   var templateId = Api.Base.OntologyService.GetAxioms(selectedTableRows.First())["container"].First().ToString();
                    // Получаем все таблицы шаблона для дальнейшей обработки.
                    var templateTables = Api.TeamNetwork.DatasetService.GetQueries(templateId);
 
@@ -239,25 +241,8 @@ updated: '2026-06-20 20:26:31'
                                        // Проверяем, что данные в ячейке не пустые.
                                        if(rowData[ii] != null)
                                        {
-                                           // Определяем типы данных, для которых требуется преобразование.
-                                           if(
-                                               // Не ссылка на аккаунт.
-                                               rowData[ii].GetType() != typeof(Comindware.TeamNetwork.Api.Data.Forms.AccountReference)
-                                               // Не булево значение.
-                                               && rowData[ii].GetType() != typeof(System.Boolean)
-                                               // Не ссылка на запись.
-                                               && rowData[ii].GetType() != typeof(Comindware.TeamNetwork.Api.Data.Forms.InstanceReference)
-                                               // Не значение из списка.
-                                               && rowData[ii].GetType() != typeof(Comindware.TeamNetwork.Api.Data.Forms.EnumReference)
-                                               // Не коллекция ссылок на записи.
-                                               && !(rowData[ii] is System.Collections.IList)
-                                           )
 
-                                           {
-                                           // Для остальных типов данных просто записываем значение в ячейку.
-                                               excelSheet.Cells[j,jj].PutValue(rowData[ii]);
-                                           }
-                                           else if (rowData[ii].GetType() == typeof(Comindware.TeamNetwork.Api.Data.Forms.AccountReference))
+                                           if (rowData[ii].GetType() == typeof(Comindware.TeamNetwork.Api.Data.Forms.AccountReference))
                                            {
                                                // Для ссылок на аккаунты записываем в ячейку Ф. И. О аккаунта.
                                                excelSheet.Cells[j,jj].PutValue(((AccountReference)rowData[ii]).Name);
@@ -274,6 +259,7 @@ updated: '2026-06-20 20:26:31'
                                                    excelSheet.Cells[j,jj].PutValue("Ложь");
                                                }
                                            }
+
                                            // Для ссылок на записи записываем имя записи.
                                            else if(rowData[ii].GetType() == typeof(Comindware.TeamNetwork.Api.Data.Forms.InstanceReference))
                                            {
@@ -283,6 +269,35 @@ updated: '2026-06-20 20:26:31'
                                            else if(rowData[ii].GetType() == typeof(Comindware.TeamNetwork.Api.Data.Forms.EnumReference))
                                            {
                                                excelSheet.Cells[j,jj].PutValue(((Comindware.TeamNetwork.Api.Data.Forms.EnumReference)rowData[ii]).Name);
+                                           }
+                                           // Для дат.
+                                           else if(rowData[ii].GetType() == typeof(Comindware.Platform.Api.Data.DateTimeInfo))
+                                           {
+                                               excelSheet.Cells[j,jj].PutValue(((Comindware.Platform.Api.Data.DateTimeInfo)rowData[ii]).Value);
+                                           }
+                                           // Для ссылок на процессы.
+                                           else if(rowData[ii].GetType() == typeof(Comindware.TeamNetwork.Api.Data.Forms.ProcessReference))
+                                           {
+                                               excelSheet.Cells[j,jj].PutValue(((Comindware.TeamNetwork.Api.Data.Forms.ProcessReference)rowData[ii]).Id);
+                                           }
+
+                                           // для всех остальных.
+                                           else if(
+                                               // Не ссылка на аккаунт.
+                                               rowData[ii].GetType() != typeof(Comindware.TeamNetwork.Api.Data.Forms.AccountReference)
+                                               // Не булево значение.
+                                               && rowData[ii].GetType() != typeof(System.Boolean)
+                                               // Не ссылка на запись.
+                                               && rowData[ii].GetType() != typeof(Comindware.TeamNetwork.Api.Data.Forms.InstanceReference)
+                                               // Не значение из списка.
+                                               && rowData[ii].GetType() != typeof(Comindware.TeamNetwork.Api.Data.Forms.EnumReference)
+                                               // Не коллекция ссылок на записи.
+                                               && !(rowData[ii] is System.Collections.IList)
+                                           )
+
+                                           {
+                                           // Для остальных типов данных просто записываем значение в ячейку.
+                                               excelSheet.Cells[j,jj].PutValue(rowData[ii]);
                                            }
 
                                            // Обрабатываем атрибуты с несколькими значениями.

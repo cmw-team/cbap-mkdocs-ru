@@ -2,7 +2,7 @@
 title: 'Страница «Администрирование»'
 kbId: 4661
 url: 'https://kb.comindware.ru/article.php?id=4661'
-updated: '2026-06-20 20:24:55'
+updated: '2026-11-03 14:35:39'
 ---
 
 # Страница «Администрирование»
@@ -43,13 +43,10 @@ _![Переход к странице «Администрирование» и�
 
 ### Инфраструктура
 
-- [Мониторинг](https://kb.comindware.ru/article.php?id=4666)
 - [Журналы событий](https://kb.comindware.ru/article.php?id=4673)
 - [Лицензирование](https://kb.comindware.ru/article.php?id=4670)
 - [Резервное копирование](https://kb.comindware.ru/article.php?id=4642)
-- [Управление системными службами](https://kb.comindware.ru/article.php?id=4671)
-- [Список подключений](https://kb.comindware.ru/article.php?id=4675)
-- [Производительность](https://kb.comindware.ru/article.php?id=4669)
+- [Подключения](https://kb.comindware.ru/article.php?id=4675)
 - [Конфигурация журналирования](https://kb.comindware.ru/article.php?id=4667)
 - [Глобальная конфигурация](https://kb.comindware.ru/article.php?id=4668)
 - [Адаптеры](https://kb.comindware.ru/article.php?id=4672)
