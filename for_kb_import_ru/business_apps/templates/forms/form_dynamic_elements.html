@@ -1,4 +1,4 @@
-<div class="md-body" data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="comindware" dir="ltr" kb-id="4785" kb-tags="поля на форме,атрибуты на форме,вложенная форма" kb-title="Динамические элементы формы: поля атрибутов и вложенные формы. Настройка представления">
+<div class="md-body" data-md-color-accent="indigo" data-md-color-primary="indigo" data-md-color-scheme="comindware" dir="ltr" kb-id="4785" kb-tags="атрибуты на форме,вложенная форма,позиция объекта,поля на форме" kb-title="Динамические элементы формы: поля атрибутов и вложенные формы. Настройка представления">
 <div class="md-container" data-md-component="container">
 <main class="md-main" data-md-component="main">
 <div class="md-main__inner md-grid">
@@ -281,6 +281,28 @@
     </span>
 </a>
 </li>
+<li class="md-nav__item">
+<a class="md-nav__link mkdocs_imported_link" href="#form_dynamic_elements_object_position">
+<span class="md-ellipsis">
+      
+        Настройка позиции объекта
+      
+    </span>
+</a>
+<nav aria-label="Настройка позиции объекта" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link mkdocs_imported_link" href="#пример-использования_4">
+<span class="md-ellipsis">
+      
+        Пример использования
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
 </ul>
 </nav>
 </li>
@@ -295,7 +317,7 @@
 <nav aria-label="Обсуждение" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link mkdocs_imported_link" href="#пример-использования_4">
+<a class="md-nav__link mkdocs_imported_link" href="#пример-использования_5">
 <span class="md-ellipsis">
       
         Пример использования
@@ -366,7 +388,7 @@
 <nav aria-label="Список значений" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link mkdocs_imported_link" href="#пример-использования_5">
+<a class="md-nav__link mkdocs_imported_link" href="#пример-использования_6">
 <span class="md-ellipsis">
       
         Пример использования
@@ -477,7 +499,7 @@
 <nav aria-label="Штрихкод" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link mkdocs_imported_link" href="#пример-использования_6">
+<a class="md-nav__link mkdocs_imported_link" href="#пример-использования_7">
 <span class="md-ellipsis">
       
         Пример использования
@@ -540,6 +562,7 @@
 <li><a class="mkdocs_imported_link" href="#form_dynamic_elements_chevron">Шевроны</a></li>
 <li><a class="mkdocs_imported_link" href="#настройка-диаграммы-ганта">Диаграмма Ганта</a></li>
 <li><a class="mkdocs_imported_link" href="#form_dynamic_elements_map">Карта</a></li>
+<li><a class="mkdocs_imported_link" href="#form_dynamic_elements_object_position">Позиция объекта</a></li>
 </ul>
 </li>
 <li><a class="mkdocs_imported_link" href="#form_dynamic_elements_image">Изображение</a></li>
@@ -885,7 +908,8 @@
 <p>Если атрибут хранит одно значение:</p>
 <ul>
 <li>заголовок записи — гиперссылка на запись или простой текст в зависимости от формата отображения атрибута (если поле доступно только для чтения);</li>
-<li>раскрывающийся список (если в поле разрешён ввод, возможно выбирать, создавать и редактировать записи).</li>
+<li>раскрывающийся список (если в поле разрешён ввод, возможно выбирать, создавать и редактировать записи);</li>
+<li>позиция объекта — запись отображается в виде метки на изображении (например, на плане).</li>
 </ul>
 </li>
 <li>
@@ -896,7 +920,8 @@
 <li>таблица (если в поле разрешён ввод, возможно создавать, редактировать, добавлять, дублировать, исключать, архивировать и удалять записи);</li>
 <li>шевроны;</li>
 <li>диаграмма Ганта;</li>
-<li>карта (возможно создавать, удалять и редактировать записи).</li>
+<li>карта (возможно создавать, удалять и редактировать записи);</li>
+<li>позиция объекта — записи отображаются в виде меток на изображении (например, на плане).</li>
 </ul>
 </li>
 </ul>
@@ -911,7 +936,8 @@
 <li><strong>Таблица</strong> — <a class="mkdocs_imported_link" href="#form_dynamic_elements_table">настройте таблицу</a>;</li>
 <li><strong>Шевроны</strong> — <a class="mkdocs_imported_link" href="#form_dynamic_elements_chevron">настройте шевроны</a>;</li>
 <li><strong>Диаграмма Ганта</strong> — <a class="mkdocs_imported_link" href="https://kb.comindware.ru/article.php?id=4891">настройте диаграмму Ганта</a>;</li>
-<li><strong>Карта</strong> — настройте представление карты.</li>
+<li><strong>Карта</strong> — <a class="mkdocs_imported_link" href="#form_dynamic_elements_map">настройте представление карты</a>;</li>
+<li><strong>Позиция объекта</strong> — <a class="mkdocs_imported_link" href="#form_dynamic_elements_object_position">настройте позицию объекта</a>.</li>
 </ul>
 </li>
 </ul>
@@ -1161,13 +1187,164 @@
 <figure class="screenshot_with_caption">
 <p><img alt="Поле атрибута типа «Запись»: карта" src="/platform/v5.0/business_apps/templates/forms/img/form_dynamic_elements_record_field_map.png"/></p><figcaption class="caption">Поле атрибута типа «Запись»: карта</figcaption>
 </figure>
+<h4 class="pageBreakBefore" id="form_dynamic_elements_object_position">Настройка позиции объекта</h4>
+<div class="notice notice-error">
+<p class="admonition-title">Экспериментальная функция</p>
+<p>Представленная здесь функция находится на стадии разработки. См. <em>«<a class="mkdocs_imported_link" href="https://kb.comindware.ru/article.php?id=4579#experimental_feature_support">Поддержка экспериментальных функций</a>»</em>.</p>
+</div>
+<p>Если для поля атрибута типа «<strong>Запись</strong>» выбрано <strong>представление</strong> «<strong>Позиция объекта</strong>», то в поле будет отображаться изображение с метками записей связанного шаблона. При создании меток на изображении (например, на плане) система сохранит их координаты и фрагмент картинки вокруг каждой из них.</p>
+<p>Помимо <a class="mkdocs_imported_link" href="#общие-свойства-полей">общих свойств</a> поля для позиции объекта можно настроить следующие свойства:</p>
+<ul>
+<li><strong>Изображение</strong> — укажите атрибут типа «<strong>Изображение</strong>» (текущего или связанного шаблона), в котором хранится изображение, на котором будут отображаться метки записей.</li>
+<li><strong>Атрибут маркеров</strong> — укажите атрибут типа «<strong>Список значений</strong>», определяющий значок метки записи.</li>
+<li><strong>Верхняя граница</strong>, <strong>Нижняя граница</strong>, <strong>Левая граница</strong> и <strong>Правая граница</strong> — укажите атрибуты типа «<strong>Число</strong>», в которых хранятся координаты границ фрагмента изображения, сохраняемого вокруг метки.</li>
+<li><strong>Левая граница маркера</strong> и <strong>Верхняя граница маркера</strong> — укажите атрибуты типа «<strong>Число</strong>», в которых хранятся координаты метки на изображении.</li>
+</ul>
+<h5 class="pageBreakBefore" id="пример-использования_4">Пример использования</h5>
+<p>Рассмотрим пример настройки шаблона для отображения всех заявок по этажу в виде меток на плане.</p>
+<ol class="colored_numbers_list">
+<li>Создайте шаблон записи «<em>Метка</em>».</li>
+<li>
+<p>В шаблоне «<em>Метка</em>» создайте следующие атрибуты:</p>
+<table style="width: 100%;">
+<thead>
+<tr>
+<th>Название атрибута</th>
+<th>Тип данных</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Тип</em></td>
+<td><strong>Список значений</strong></td>
+</tr>
+<tr>
+<td><em>Верх</em></td>
+<td><strong>Число</strong></td>
+</tr>
+<tr>
+<td><em>Низ</em></td>
+<td><strong>Число</strong></td>
+</tr>
+<tr>
+<td><em>Лево</em></td>
+<td><strong>Число</strong></td>
+</tr>
+<tr>
+<td><em>Право</em></td>
+<td><strong>Число</strong></td>
+</tr>
+<tr>
+<td><em>Маркер верх</em></td>
+<td><strong>Число</strong></td>
+</tr>
+<tr>
+<td><em>Маркер лево</em></td>
+<td><strong>Число</strong></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>В свойствах атрибута «<em>Тип</em>» перейдите на вкладку «<strong>Список значений</strong>» и добавьте два или более пункта, назначив им значки.</p>
+</li>
+<li>
+<p>Создайте шаблон записи «<em>Этаж</em>» и добавьте в него следующие атрибуты:</p>
+<table style="width: 100%;">
+<thead>
+<tr>
+<th>Название атрибута</th>
+<th>Тип данных</th>
+<th>Свойства</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Название</em></td>
+<td><strong>Текст</strong></td>
+<td><strong>Использовать как заголовок записей</strong>: флажок установлен.</td>
+</tr>
+<tr>
+<td><em>Карта</em></td>
+<td><strong>Изображение</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Создайте шаблон записи «<em>Заявка</em>» и добавьте в него следующие атрибуты:</p>
+<table style="width: 100%;">
+<thead>
+<tr>
+<th>Название атрибута</th>
+<th>Тип данных</th>
+<th>Свойства</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Метка</em></td>
+<td><strong>Запись</strong></td>
+<td><strong>Связанный шаблон:</strong> <em>Метка</em>. <strong>Взаимная связь с атрибутом:</strong> с новым. <strong>Название атрибута:</strong> «<em>Заявки</em>».</td>
+</tr>
+<tr>
+<td><em>Этаж</em></td>
+<td><strong>Запись</strong></td>
+<td><strong>Связанный шаблон:</strong> <em>Этаж</em>. <strong>Взаимная связь с атрибутом:</strong> с новым. <strong>Название атрибута:</strong> «<em>Заявки</em>».</td>
+</tr>
+</tbody>
+</table>
+<p>При создании взаимной связи в шаблонах <em>«Метка»</em> и <em>«Этаж»</em> будет автоматически создан атрибут <em>«Заявки»</em> (хранит несколько значений, связанный шаблон — <em>Заявка</em>).</p>
+</li>
+<li>
+<p>Вынесите на форму шаблона <em>«Заявка»</em> атрибуты <em>«Этаж»</em> и <em>«Метка»</em>.</p>
+</li>
+<li>
+<p>В свойствах поля <em>«Метка»</em> на форме выберите <strong>представление</strong> «<strong>Позиция объекта</strong>» и заполните поля связей:</p>
+<ul>
+<li><strong>Изображение:</strong> <em>Этаж → Карта</em></li>
+<li><strong>Атрибут маркеров:</strong> <em>Тип</em></li>
+<li><strong>Левая граница:</strong> <em>Лево</em></li>
+<li><strong>Верхняя граница:</strong> <em>Верх</em></li>
+<li><strong>Правая граница:</strong> <em>Право</em></li>
+<li><strong>Нижняя граница:</strong> <em>Низ</em></li>
+<li><strong>Левая граница маркера:</strong> <em>Маркер лево</em></li>
+<li><strong>Верхняя граница маркера:</strong> <em>Маркер верх</em></li>
+</ul>
+</li>
+<li>
+<p>Вынесите на форму шаблона <em>«Этаж»</em> атрибуты <em>«Название»</em>, <em>«Карта»</em> и <em>«Заявки»</em>.</p>
+</li>
+<li>
+<p>В свойствах поля <em>«Заявки»</em> на форме выберите <strong>представление</strong> «<strong>Позиция объекта</strong>» и заполните поля связей:</p>
+<ul>
+<li><strong>Изображение:</strong> <em>Карта</em></li>
+<li><strong>Атрибут маркеров:</strong> <em>Метка → Тип</em></li>
+<li><strong>Левая граница:</strong> <em>Метка → Лево</em></li>
+<li><strong>Верхняя граница:</strong> <em>Метка → Верх</em></li>
+<li><strong>Правая граница:</strong> <em>Метка → Право</em></li>
+<li><strong>Нижняя граница:</strong> <em>Метка → Низ</em></li>
+<li><strong>Левая граница маркера:</strong> <em>Метка → Маркер лево</em></li>
+<li><strong>Верхняя граница маркера:</strong> <em>Метка → Маркер верх</em></li>
+</ul>
+</li>
+<li>
+<p>Создайте запись в шаблоне <em>«Этаж»</em>. В поле <em>«Название»</em> введите название этажа, а в атрибут <em>«Карта»</em> загрузите изображение плана этажа.</p>
+</li>
+<li>Создайте запись в шаблоне <em>«Заявка»</em>. Выберите этаж и нажмите кнопку «<strong>Указать на объекте</strong>», чтобы добавить метку на план. В открывшемся окне выберите «<strong>Тип маркера</strong>». Перемещая изображение плана, разместите метку в нужном месте. Нажмите кнопку «<strong>Применить</strong>». Сохраните запись.</li>
+<li>Проверьте работу позиций объекта: откройте форму этажа и убедитесь, что все заявки отображаются на плане в виде меток.</li>
+</ol>
+<figure class="screenshot_with_caption">
+<p><img alt="Поле атрибута типа «Запись»: позиция объекта" src="/platform/v5.0/business_apps/templates/forms/img/form_dynamic_elements_object_position_plan.png"/></p><figcaption class="caption">Поле атрибута типа «Запись»: позиция объекта</figcaption>
+</figure>
 <h3 class="pageBreakBefore" id="обсуждение">Обсуждение</h3>
 <p>Представление поля «<strong>Обсуждения</strong>» на формах определяется сочетанием свойств поля и <a class="mkdocs_imported_link" href="https://kb.comindware.ru/article.php?id=4788#mcetoc_1h7hu3akn4">свойств шаблона</a>.  См. статью <em>«<a class="mkdocs_imported_link" href="https://kb.comindware.ru/article.php?id=4788">Настройка обсуждений</a>»</em>.</p>
 <p>Помимо <a class="mkdocs_imported_link" href="#общие-свойства-полей">общих свойств</a> у этого поля предусмотрено одно свойство:</p>
 <ul>
 <li><strong>Высота</strong> — введите высоту области чата на форме в пикселях.</li>
 </ul>
-<h4 id="пример-использования_4">Пример использования</h4>
+<h4 id="пример-использования_5">Пример использования</h4>
 <p>Подробные сведения см. в статье <em>«<a class="mkdocs_imported_link" href="https://kb.comindware.ru/article.php?id=4818">Использование обсуждения</a>»</em>.</p>
 <ol class="colored_numbers_list">
 <li>Поместите на неё поле «<strong>Обсуждение</strong>».</li>
@@ -1271,7 +1448,7 @@
 <p>Представление поля атрибута типа «<strong>Список значений</strong>» на форме определяется свойствами поля и <strong>форматом отображения</strong>, заданным в <a class="mkdocs_imported_link" href="https://kb.comindware.ru/article.php?id=4779">свойствах атрибута</a>.</p>
 <p>У этого поля предусмотрены только <a class="mkdocs_imported_link" href="#общие-свойства-полей">общие свойства</a>.</p>
 <p>См. также статьи <em>«<a class="mkdocs_imported_link" href="https://kb.comindware.ru/article.php?id=4916">Атрибут типа «Список значений». Вычисление значения по справочнику</a>» и «<a class="mkdocs_imported_link" href="https://kb.comindware.ru/article.php?id=4913">Атрибут типа «Список значений». Вычисление текущего значения</a>»</em> .</p>
-<h4 id="пример-использования_5">Пример использования</h4>
+<h4 id="пример-использования_6">Пример использования</h4>
 <ol class="colored_numbers_list">
 <li>
 <p>Создайте и поместите на форму и в таблицу атрибут <em>«Тип транспортного средства»</em>:</p>
@@ -1582,7 +1759,7 @@
 <h3 class="pageBreakBefore" id="штрихкод">Штрихкод</h3>
 <p>Представление поля атрибута типа «<strong>Штрихкод</strong>» на форме определяется свойствами поля и <strong>форматом отображения</strong>, заданным в <a class="mkdocs_imported_link" href="https://kb.comindware.ru/article.php?id=4764">свойствах атрибута</a>.</p>
 <p>У этого поля предусмотрены только <a class="mkdocs_imported_link" href="#общие-свойства-полей">общие свойства</a>.</p>
-<h4 id="пример-использования_6">Пример использования</h4>
+<h4 id="пример-использования_7">Пример использования</h4>
 <ol class="colored_numbers_list">
 <li>
 <p>Создайте и поместите на форму атрибут <em>«Веб-сайт магазина»</em>:</p>
