@@ -2,7 +2,7 @@
 title: 'Настройка вспомогательного ПО для оптимизации работы Comindware Platform'
 kbId: 5454
 url: 'https://kb.comindware.ru/article.php?id=5454'
-updated: '2026-08-11 18:52:32'
+updated: '2026-11-25 13:44:59'
 ---
 
 # Настройка вспомогательного ПО для оптимизации работы Comindware Platform

@@ -2,7 +2,7 @@
 title: 'Подсистема журналирования'
 kbId: 5557
 url: 'https://kb.comindware.ru/article.php?id=5557'
-updated: '2026-08-28 10:43:10'
+updated: '2026-11-05 15:50:25'
 ---
 
 # Подсистема журналирования
@@ -437,7 +437,5 @@ _![Пример журнала аудита](/platform/v6.0/administration/deplo
 - *[Примеры событий в файловых журналах](https://kb.comindware.ru/article.php?id=5559)*
 - *[Пути и содержимое папок экземпляра ПО](https://kb.comindware.ru/article.php?id=5561)*
 - *[Адаптеры](https://kb.comindware.ru/article.php?id=5615)*
-- *[Просмотр показателей мониторинга с помощью страницы «Администрирование»](https://kb.comindware.ru/article.php?id=5617)*
 - *[Просмотр журналов событий с помощью страницы «Администрирование»](https://kb.comindware.ru/article.php?id=5614)*
-- *[Просмотр показателей производительности с помощью страницы «Администрирование»](https://kb.comindware.ru/article.php?id=5620)*
 - *[Конфигурация журналирования. Настройка, скачивание журналов](https://kb.comindware.ru/article.php?id=5618)*

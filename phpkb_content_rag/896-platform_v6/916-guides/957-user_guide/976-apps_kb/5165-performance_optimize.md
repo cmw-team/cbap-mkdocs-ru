@@ -2,7 +2,7 @@
 title: 'Факторы, влияющие на производительность. Рекомендации по оптимизации'
 kbId: 5165
 url: 'https://kb.comindware.ru/article.php?id=5165'
-updated: '2025-10-24 17:45:26'
+updated: '2026-11-05 15:50:25'
 ---
 
 # Факторы, влияющие на производительность. Рекомендации по оптимизации
@@ -153,17 +153,15 @@ updated: '2025-10-24 17:45:26'
 1. **Мониторинг и трассировка**
 
    - Используйте инструменты трассировки мониторинга работы **Comindware Platform**для выявления узких мест:
-   - страницу «[Производительность](https://kb.comindware.ru/article.php?id=5620)»;
-   - страницу «[Журналы событий](https://kb.comindware.ru/article.php?id=5614)»;
-   - страницу «[Мониторинг](https://kb.comindware.ru/article.php?id=5617)»;
-   - [файловые журналы](https://kb.comindware.ru/article.php?id=5557);
-   - тайминги запросов браузера;
+     - страницу «[Журналы событий](https://kb.comindware.ru/article.php?id=5614)»;
+     - [файловые журналы](https://kb.comindware.ru/article.php?id=5557);
+     - тайминги запросов браузера;
    - Используйте инструменты профилирования производительности вебсайта, например Webpagetest, профайлер JavaScript в Chrome;
    - Используйте инструменты мониторинга производительности сервера, например Zabbix, Prometheus, Grafana, VmStat (`sysstat`), `top`, `htop`, `perf` и `flamegraph.pl`, .
    - Используйте инструменты мониторинга:
-   - OpenSearch (Elasticsearch) — Kibana.
-   - Apache Apache Kafka — AKHQ, Kowl, Kafdrop, UI for Apache Kafka, Lenses, CMAK, Confluent CC, Conduktor.
-   - Apache Ignite — JMX и MBeans, системные представления в SQL, Yardstick Framework.
+     - OpenSearch (Elasticsearch) — Kibana.
+     - Apache Apache Kafka — AKHQ, Kowl, Kafdrop, UI for Apache Kafka, Lenses, CMAK, Confluent CC, Conduktor.
+     - Apache Ignite — JMX и MBeans, системные представления в SQL, Yardstick Framework.
    - В журналах обращайте внимание на разницу во времени между началом и завершением событий, потенциально вызывающих снижение производительности.
 2. **Резервное копирование и индексация**
 
@@ -173,6 +171,6 @@ updated: '2025-10-24 17:45:26'
 
    - Для отладки отключите системные службы, вызывающие подозрения.
    - В случае неудачной настройки:
-   - остановите соответствующие системные службы;
-   - удалите неудачно настроенные сущности или исправьте настройку;
-   - снова включите системные службы.
+     - остановите соответствующие системные службы;
+     - удалите неудачно настроенные сущности или исправьте настройку;
+     - снова включите системные службы.
