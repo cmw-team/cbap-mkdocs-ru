@@ -24,6 +24,7 @@ nav:
     - general/bpm_system_intro.md
     - Обзор версий:
       - general/changelog/changelog.md
+      - general/changelog/release_notes_5.0.20261029.md
       - general/changelog/release_notes_5.0.20260925.md
       - general/changelog/release_notes_5.0.20260804.md
       - general/changelog/release_notes_5.0.20260609.md
