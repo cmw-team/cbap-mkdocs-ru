@@ -133,7 +133,7 @@ version: <versionNumber>
 ``` yaml title="Пример YML-файла конфигурации экземпляра ПО — продолжение"
 {% endif %}
 ##### Настройка базы данных #####
-# Использование тонкого клиента.
+# Использование {{ productName }} тонкого клиента.
 #db.asThinClient: true
 # Конечные точки для подключения тонкого клиента.
 #db.asThinClientEndpoints: 127.0.0.1:10800
@@ -184,12 +184,12 @@ db.name: <instanceName>
 {% include-markdown ".snippets/pdfPageBreakHard.md" %}
 ``` yaml title="Пример YML-файла конфигурации экземпляра ПО — продолжение"
 {% endif %}
-##### Настройка хранения загруженных файлов #####
+##### Настройка хранения загруженных пользовательских файлов #####
 # Тип хранилища (LocalDisk | S3).
 userStorage.type: LocalDisk
 # Путь к пользовательским файлам экземпляра.
 userStorage.localDisk.path: /var/lib/comindware/<instanceName>/Streams
-# Имя корзины S3 для хранения загруженных файлов.
+# Имя корзины S3 для хранения загруженных пользовательских файлов
 #userStorage.s3.bucket:
 # Имя подключения к S3.
 #userStorage.s3.connection: <s3ConnectionName>
@@ -225,12 +225,14 @@ mq.node: <instanceName>_Exclusive
 # Протокол безопасности очереди сообщений.
 # (Plaintext | Ssl | SaslPlaintext | SaslSsl)
 #mq.securityProtocol: Plaintext
+# Лимит времени на выполнение входящего сообщения в платформу.
+#mq.messageProcessingTimeLimit: 300
 
 ##### Настройка SSL-подключения очереди сообщений #####
 # Путь к файлу корневого сертификата брокера сообщений.
 #mq.ssl.caLocation:
 # Выключение идентификации адреса брокера сообщений.
-#mq.ssl.endpointIdentificationEnabled: false 
+#mq.ssl.endpointIdentificationEnabled: false
 
 ##### Настройка SASL-подключения очереди сообщений #####
 # Имя пользователя, используемое для подключения посредством SASL.
@@ -246,29 +248,29 @@ mq.node: <instanceName>_Exclusive
 ``` yaml title="Пример YML-файла конфигурации экземпляра ПО — продолжение"
 {% endif %}
 ##### Настройка очереди сообщений для коммуникации с адаптерами #####
-# Выключение функции коммуникации брокера сообщений с адаптером 0.
+# Включение/выключение функции коммуникации брокера сообщений с шиной данных 0.
 #mq.adapter.0.enabled: false
-# Выключение отправителя сообщений.
+# Отправитель сообщений: включение/выключение.
 #mq.adapter.0.producer.enabled: false
-# Выключение получателя сообщений.
+# Получатель сообщений: включение/выключение.
 #mq.adapter.0.consumer.enabled: false
-# Выключение функции коммуникации брокера сообщений с адаптером 1.
+# Включение/выключение функции коммуникации брокера сообщений с шиной данных 1.
 #mq.adapter.1.enabled: false
-# Выключение отправителя сообщений.
+# Отправитель сообщений: включение/выключение.
 #mq.adapter.1.producer.enabled: false
-# Выключение получателя сообщений.
+# Получатель сообщений: включение/выключение.
 #mq.adapter.1.consumer.enabled: false
-# Выключение функции коммуникации брокера сообщений с адаптером 2.
+# Включение/выключение функции коммуникации брокера сообщений с шиной данных 2.
 #mq.adapter.2.enabled: false
-# Выключение отправителя сообщений.
+# Отправитель сообщений: включение/выключение.
 #mq.adapter.2.producer.enabled: false
-# Выключение получателя сообщений.
+# Получатель сообщений: включение/выключение.
 #mq.adapter.2.consumer.enabled: false
-# Выключение функции коммуникации брокера сообщений с адаптером 3.
+# Включение/выключение функции коммуникации брокера сообщений с шиной данных 3.
 #mq.adapter.3.enabled: false
-# Выключение отправителя сообщений.
+# Отправитель сообщений: включение/выключение.
 #mq.adapter.3.producer.enabled: false
-# Выключение получателя сообщений.
+# Получатель сообщений: включение/выключение.
 #mq.adapter.3.consumer.enabled: false
 
 ##### Создание топиков #####
@@ -280,8 +282,7 @@ mq.node: <instanceName>_Exclusive
 #mq.metadataTimeout: 3000
 # Тип сжатия данных в топиках.
 #mq.compressionType: Lz4
-# Таймаут на обработку сообщения (должен быть больше таймаута сессии
-# указанного в параметрах брокера, (миллисекунды).
+# Таймаут на обработку сообщения (должен быть больше таймаута сессии указанного в параметрах брокера, мс)
 #mq.maxPollInterval: 300000
 
 ##### Настройка OpenID-аутентификации #####
@@ -303,6 +304,16 @@ mq.node: <instanceName>_Exclusive
 # используемые в процессе аутентификации и авторизации в OpenID Connect.
 #auth.openId.audience:
 
+##### Настройка Kerberos-аутентификации #####
+# Включение функции Kerberos.
+#auth.kerberos.enabled: true
+# Отображение кнопки входа на странице логина (отключает автоматический вход).
+#auth.kerberos.showLoginButton: true
+# Имя Kerberos-сервиса, использующегося для входа.
+#auth.kerberos.displayName:
+# Путь к keytab-файлу.
+#auth.kerberos.keyTabFilePath:
+
 ##### Настройки аутентификации #####
 # Минимальная длина пароля пользователя
 #auth.minimalPasswordLength: 14
@@ -317,11 +328,11 @@ mq.node: <instanceName>_Exclusive
 ##### Настройка резервного копирования #####
 # Папка для резервного копирования по умолчанию.
 # Будет использоваться во вновь создаваемых конфигурациях резервного копирования.
-backup.defaultFolder: /var/backups/<instanceName>/Backup
+backup.defaultFolder: /var/lib/comindware/<instanceName>/Backup
 # Имя файла резервных копий по умолчанию.
 # Будет использоваться во вновь создаваемых конфигурациях резервного копирования.
 backup.defaultFileName: Backup
-# Выключение функции резервного копирования.
+# Включение/выключение функции резервного копирования.
 #backup.enabled: false
 # Выключение сеансов резервного копирования.
 # Выключает выполнение резервного копирования, но не создание сеансов резервного копирования.
@@ -337,10 +348,10 @@ backup.defaultFileName: Backup
 # К нему будут добавляться метка времени и расширение cdbbz, например:
 # Backup.202202161625.cdbbz
 #backup.default.<backupName>.name: Backup
-# Тип хранилища (LocalDisk | S3).
+# Тип хранилища (LocalDisk или S3).
 #backup.default.<backupName>.repository.type: LocalDisk
 # Путь к файлам резервных копий.
-#backup.default.<backupName>.repository.localDisk.path: /var/backups/<instanceName>/Backup
+#backup.default.<backupName>.repository.localDisk.path: /var/lib/comindware/<instanceName>/Backup
 # Имя корзины S3 для хранения файлов резервных копий.
 #backup.default.<backupName>.repository.s3.bucket:
 # Имя подключения к S3.
@@ -371,20 +382,20 @@ backup.defaultFileName: Backup
 ``` yaml title="Пример YML-файла конфигурации экземпляра ПО — продолжение"
 {% endif %}
 ##### Настройка дополнительного хранилища для конфигурации резервного копирования по умолчанию #####
-# Тип хранилища (LocalDisk | S3).
+# Тип хранилища (LocalDisk или S3).
 #backup.default.<backupName>.extraRepository.type: LocalDisk
 # Путь к файлам резервных копий.
-#backup.default.<backupName>.extraRepository.localDisk.path: /var/backups/<instanceName>/BackupExtraRepository
+#backup.default.<backupName>.extraRepository.localDisk.path: /var/lib/comindware/<instanceName>/BackupExtraRepository
 # Имя корзины S3 для хранения файлов резервных копий.
 #backup.default.<backupName>.extraRepository.s3.bucket:
 # Имя подключения к S3.
 #backup.default.<backupName>.extraRepository.s3.connection: <s3ConnectionName>
 
 ##### Настройка резервного копирования данных службы журналирования ({{ openSearchVariants }}) #####
-# Тип хранилища (LocalDisk | S3).
+# Тип хранилища (LocalDisk или S3).
 #backup.journalRepository.type: LocalDisk
 # Путь к файлам резервных копий
-#backup.journalRepository.localDisk.path: /var/backups/<instanceName>/Backup
+#backup.journalRepository.localDisk.path: /var/lib/comindware/<instanceName>/Backup
 # Имя корзины S3 для хранения файлов резервных копий.
 #backup.journalRepository.s3.bucket:
 # Имя подключения, настроенного в конфигурации службы журналирования.
@@ -412,16 +423,18 @@ backup.defaultFileName: Backup
 ``` yaml title="Пример YML-файла конфигурации экземпляра ПО — продолжение"
 {% endif %}
 ##### Настройка полнотекстового поиска #####
-# Выключение функции полнотекстового поиска.
+# Включение/выключение функции полнотекстового поиска.
 #search.enabled: false
-# Выключение обновления индексов полнотекстового поиска.
+# Включение/выключение обновления индексов полнотекстового поиска
 #search.rebuildingEnabled: false
-# Выключение индексирования для полнотекстового поиска.
+# Включение/выключение индексирования для полнотекстового поиска
 #search.indexingEnabled: false
 
 ##### Настройка сенсоров мониторинга #####
 # Выключение функции сенсоров мониторинга.
 #sensors.enabled: false
+# Включение/выключение сенсоров мониторинга резервного копирования.
+#sensors.backup.enabled: false
 
 ##### Настройка синхронизации аккаунтов с LDAP-сервисом #####
 # Выключение функции синхронизации.
@@ -429,15 +442,17 @@ backup.defaultFileName: Backup
 # Выключение запуска сеансов LDAP синхронизации.
 # Выключает выполнение сеансов, но не их создание.
 #sync.ldap.sessionsEnabled: true
-# Выключение создания сеансов LDAP синхронизации по расписанию
-#sync.ldap.schedulesEnabled: true
-# Максимальное время (в секундах) на выполнение запроса аутентификации
+# Включение создания сеансов LDAP синхронизации по расписанию.
+sync.ldap.schedulesEnabled: true
+# Максимальное время (в секундах) на выполнение запроса аутентификации.
 #sync.ldap.connectionTimeout: 300
-# Максимальное время (в секундах) на выполнение поискового запроса
+# Максимальное время (в секундах) на выполнение поискового запроса.
 #sync.ldap.searchTimeout: 600
-# Выключение проверки валидации сертификатов
+# Выключение проверки валидации сертификатов.
 #sync.ldap.certificateSkipValidation: true
-# Выключение интеграции OData
+# Отключение ограничения на поиск объектов.
+#sync.ldap.avoidReferralChase: false
+# Выключение интеграции OData.
 #sync.oData.enabled: false
 # Выключение запуска сеансов синхронизации данных по OData.
 # Выключает выполнение сеансов, но не их создание.
@@ -464,7 +479,7 @@ backup.defaultFileName: Backup
 #notifications.enabled: false
 # Выключение отправки уведомлений по пользовательским задачам.
 #notifications.onUserTaskEnabled: false
-# Выключение отправки уведомлений об обсуждениях.
+# Выключение отправки уведомлений из обсуждений.
 #notifications.pushEnabled: false
 # Выключение отправки уведомлений на страницах обслуживания.
 #notifications.onMaintenanceEnabled: false
@@ -491,12 +506,18 @@ requestProcessor.enabled: true
 #requestProcessor.services:
 #  - apiPrefix: conversation
 #  - enabled: true
+# Игнорирование ошибок сериализации объектов.
+#ignoreSerializationErrors: false
 # Настройка отображения количества строк таблицы на одной странице
 # Задайте варианты, которые будут отображаться
 # в меню выбора количества строк таблицы.
 #queryPageResultRange: [ 50, 500, 5000, 1000000000 ]
-# Максимально время (в секундах) на выполнение запроса таблицы.
+# Максимальное время (в секундах) на выполнение C#-скрипта.
+#scriptExecutionTimeout: 3600
+# Максимальное время (в секундах) на выполнение запроса таблицы.
 #datasetQueryTimeout: 30
+# Максимальное время (в секундах) на выполнение запроса фактографии.
+#axiomsQueryTimeout: 10
 # Максимальное время (в секундах) запроса суммарного кол-ва элементов таблицы.
 #datasetQueryTotalTimeout: 1
 
@@ -505,7 +526,7 @@ requestProcessor.enabled: true
 #account.selfSubstitutionsEnabled: true
 
 ##### Настройка загружаемых документов #####
-# Выключение валидации содержимого загружаемых документов
+# Выключение валидации содержимого загружаемых документов.
 #documents.formatMatchContent: false
 
 ##### Настройка криптографии #####
